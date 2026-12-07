@@ -80,11 +80,23 @@ National palette — use these as CSS custom properties:
 | `--black` | `#000000` | (national page has a typo here — use this) |
 | `--white` | `#ffffff` | (national page has a typo here — use this) |
 
-As implemented: the page background is plain **white**, not `--rebel` — a
-dark/gradient full-page background was tried for a while (several gradient
-directions, see git history if curious) and ultimately dropped in favor of
-white with a photo hero up top. Only the header (`.tq-hero`) uses dark
-tones, as a scrim over `img/team-photo.jpg`.
+As implemented (2026-12-06 color refresh, branch `color-refresh`): the page
+canvas is solid **`--madison`** (national's nav color), set on both `html`
+and `body`, so the page reads as one immersive dark surface. History: a
+dark/gradient full-page background was tried earlier and dropped for plain
+white; the white version then felt too generic next to techqueria.org, so
+the page moved to national's dark navy (solid, not a gradient). The photo
+hero (`.tq-hero`) still uses a `--rebel`-toned scrim over
+`img/team-photo.jpg` and ends in national's signature **flamingo →
+tq-yellow wave** (inline SVG `.tq-wave`) curving into the navy page.
+
+Color roles:
+
+- Canvas: `--madison`. Intro text: white (~11:1). Footer: `--gray`
+  (~4.8:1 on madison), with a `--flamingo` microchip icon.
+- Buttons: `--tq-yellow` fill + `--madison` text (~6.5:1) — national's own
+  CTA treatment. Hover: white fill. Focus: 3px white outline.
+- Text selection: yellow background, madison text.
 
 Rules:
 
@@ -95,10 +107,11 @@ Rules:
 - Contrast: white text on `--tq-yellow` fails (~1.6:1) — yellow buttons get
   `--rebel` or `--madison` text instead. White on `--flamingo` only passes
   at large bold sizes (24px bold+). Check every new pairing against WCAG AA.
-- Per-button icon accent colors currently in use: LinkedIn icon = real
-  LinkedIn blue (exception above), Slack icon = `--tq-yellow`, Donate icon
-  = `--amazon-green`. Button label text itself stays uniformly `--madison`
-  regardless of which button — only the icon carries color.
+- Icons sit in a round `--madison` badge so they hold contrast on the
+  yellow button. Per-button accents: LinkedIn = white "in" on a real
+  LinkedIn-blue badge (exception above), Slack glyph = `--tq-yellow`,
+  Donate heart = `--flamingo`, TQ mark = its native yellow. Button label
+  text stays uniformly `--madison` — only the icon carries color.
 
 ### Logo
 
@@ -135,20 +148,18 @@ Rules:
   just follows content now with a normal top margin.)
 - Buttons (`.btn-tq`): full width, `border-radius: 1rem`, icon+label
   **centered** as a group (not left-aligned — that was tried and reverted),
-  white fill, 1px `rgba(47,64,82,.18)` border, a visible drop shadow (`0
-  4px 10px rgba(47,64,82,.16)`) so they read as raised cards against the
-  white page background, 48px minimum tap height. No trailing-arrow
-  convention — icon is always leading, at ~2x label size (2.3rem,
-  `.btn-tq__icon`), next to a left-aligned label + subtext block. Every
+  `--tq-yellow` fill, no border, drop shadow `0 6px 16px rgba(0,0,0,.3)`
+  against the navy page, 48px minimum tap height. No trailing-arrow
+  convention — icon is always leading, in a 3.25rem round badge
+  (`.btn-tq__icon`), next to a left-aligned label + subtext block. Every
   button uses the same grid (3.25rem icon column + text column capped at
   30rem, centered as a pair) so icon centers and text starts line up
   vertically across all buttons — keep that when adding a button.
 - Button label text is always `--madison`; see the Color section above for
   the icon-accent-color convention.
-- CTA subtext is color `--madison` at 75% opacity (≈ #636f7d, ~5:1 on
-  white, passes AA) — darker than `--gray`, which fails AA on white.
-- Hover: darken one step (e.g. flamingo → rust) or a light fill tint, 200ms
-  ease. No movement on hover; tap targets shouldn't jump.
+- CTA subtext is solid `--madison` (any transparency on yellow drops
+  below AA); hierarchy comes from size/weight, not lightness.
+- Hover: yellow → white fill, 200ms ease. No movement on hover; tap targets shouldn't jump.
 - Animations: fade/slide in only, respect `prefers-reduced-motion`.
 
 ### Voice
