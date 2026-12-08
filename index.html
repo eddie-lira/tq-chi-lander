@@ -51,13 +51,22 @@
       --kabul: #5a4640;
       --rebel: #46352f;
     }
+    /* Page canvas is --madison (national's nav color) so the whole page reads as
+       one immersive dark surface; html carries it too so iOS overscroll matches. */
+    html {
+      background: var(--madison);
+    }
     body {
       font-family: 'Rubik', sans-serif;
-      background: #fff;
-      color: var(--madison);
+      background: var(--madison);
+      color: #fff;
       min-height: 100svh;
       display: flex;
       flex-direction: column;
+    }
+    ::selection {
+      background: var(--tq-yellow);
+      color: var(--madison);
     }
     .container {
       max-width: 600px;
@@ -65,17 +74,29 @@
 
     /* Header / photo hero */
     .tq-hero {
-      padding: 2.5rem 0;
+      --wave-h: clamp(60px, 10vw, 120px);
+      position: relative;
+      padding: 2.5rem 0 calc(2rem + var(--wave-h));
       background:
         linear-gradient(180deg, rgba(36, 26, 22, 0.55) 0%, rgba(36, 26, 22, 0.8) 100%),
         url('img/team-photo.jpg') center / cover no-repeat;
     }
     @media (min-width: 800px) {
       .tq-hero {
-        min-height: 520px;
+        min-height: 580px;
         display: flex;
         align-items: center;
       }
+    }
+    /* National's signature flamingo -> yellow wave, curving into the --madison page */
+    .tq-wave {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px; /* no hairline seam against the page below */
+      width: 100%;
+      height: var(--wave-h);
+      display: block;
     }
     .tq-logo {
       max-width: 210px; /* a bit smaller than the previous 255px pass */
@@ -110,7 +131,7 @@
 
     /* Intro copy */
     .tq-intro {
-      color: var(--madison);
+      color: #fff;
       font-size: 1.25rem; /* 20px, Subheading scale */
       font-weight: 500;
       line-height: 1.625;
@@ -138,10 +159,11 @@
       column-gap: 0.85rem;
       min-height: 48px;
       padding: 0.85rem 1.25rem;
-      background-color: #fff;
-      border: 1px solid rgba(47, 64, 82, 0.18);
+      /* national's CTA treatment: Techqueria yellow fill, --madison text (~6.5:1) */
+      background-color: var(--tq-yellow);
+      border: 0;
       border-radius: 1rem;
-      box-shadow: 0 4px 10px rgba(47, 64, 82, 0.16);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
       color: var(--madison);
       font-size: 1.15rem;
       font-weight: 600;
@@ -149,16 +171,21 @@
       text-decoration: none;
       transition: background-color 200ms ease;
     }
-    /* leading icon, ~2x the label size */
+    /* leading icon: accent glyph on a round --madison badge, so it holds
+       contrast on the yellow button */
     .btn-tq__icon {
       justify-self: center;
-      font-size: 2.3rem;
+      display: grid;
+      place-items: center;
+      width: 3.25rem;
+      height: 3.25rem;
+      border-radius: 50%;
+      background: var(--madison);
+      font-size: 1.6rem;
     }
-    /* Optical size matching: LinkedIn/Slack glyphs render ~2rem wide at 2.3rem;
-       the heart glyph and TQ mark are wider, so scale them to match. */
-    .tq-icon--donate { font-size: 2rem; }
-    .btn-tq__icon--img {
-      width: 2.4rem;
+    /* TQ mark is a wide image, so it gets a little less optical size */
+    .btn-tq__icon img {
+      width: 2rem;
       height: auto;
     }
     /* optional second line inside a button: label on top, secondary text below */
@@ -168,25 +195,32 @@
       text-align: left;
     }
     .btn-tq__sub {
-      /* --madison at 75% on white (~#636f7d): darker than --gray so it passes AA (~5:1) */
-      color: rgba(47, 64, 82, 0.75);
+      /* solid --madison (not translucent): any alpha on yellow drops below AA */
+      color: var(--madison);
       font-size: 0.85rem;
       font-weight: 400;
       line-height: 1.3;
     }
-    .btn-tq:hover,
-    .btn-tq:focus {
-      background-color: #f5f5f5;
+    .btn-tq:hover {
+      background-color: #fff;
+      color: var(--madison);
+    }
+    .btn-tq:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 3px;
       color: var(--madison);
     }
     /* per-button icon accent colors; label text stays the uniform --madison */
-    .tq-icon--linkedin { color: #0077b5; } /* intentional exception: real LinkedIn brand blue for recognition, see CLAUDE.md */
-    .tq-icon--slack { color: var(--tq-yellow); }
-    .tq-icon--donate { color: var(--amazon-green); }
+    .tq-icon--linkedin { background: #0077b5; color: #fff; } /* intentional exception: real LinkedIn brand blue for recognition, see CLAUDE.md */
+    .tq-icon--slack { color: var(--tq-yellow); font-size: 1.9rem; } /* Slack glyph draws small; optical match */
+    .tq-icon--donate { color: var(--flamingo); }
 
     .tq-footer {
       margin-top: 2rem;
-      color: var(--madison);
+      color: var(--gray); /* ~4.8:1 on --madison */
+    }
+    .tq-footer .fa-microchip {
+      color: var(--flamingo);
     }
   </style>
 </head>
@@ -198,13 +232,23 @@
     <h1 class="tq-chapter mb-0">Chicago Chapter</h1>
     <p class="tq-greeting mb-0">¡Hola, Chicago!</p>
   </div>
+  <svg class="tq-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="tq-wave-gradient" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#ff551f"/>
+        <stop offset="1" stop-color="#fabf67"/>
+      </linearGradient>
+    </defs>
+    <path d="M0,62 C420,128 900,-6 1440,14 L1440,120 L0,120 Z" fill="url(#tq-wave-gradient)"/>
+    <path d="M0,86 C430,150 910,22 1440,44 L1440,120 L0,120 Z" fill="#2f4052"/>
+  </svg>
 </header>
 <main class="container text-center" style="padding: 1rem;">
   <p class="tq-intro mb-4 px-1">Stay up to date, join our community, and support our campaign.</p>
   <div class="d-grid gap-3 mb-4 px-2 px-md-3">
 
     <div class="text-center">
-      <a href="https://www.linkedin.com/company/techqueria-chicago" class="btn-tq" target="_blank"><i class="fa-brands fa-linkedin tq-icon--linkedin btn-tq__icon"></i><span class="btn-tq__text">Connect with us<span class="btn-tq__sub">Join 1,000+ others who stay up to date with Techqueria Chicago</span></span></a>
+      <a href="https://www.linkedin.com/company/techqueria-chicago" class="btn-tq" target="_blank"><i class="fa-brands fa-linkedin-in tq-icon--linkedin btn-tq__icon" aria-hidden="true"></i><span class="btn-tq__text">Connect with us<span class="btn-tq__sub">Join 1,000+ others who stay up to date with Techqueria Chicago</span></span></a>
     </div>
 
     <div class="text-center">
@@ -217,14 +261,14 @@
     </div>
 
     <div class="text-center">
-      <a href="https://techqueria.org/" class="btn-tq" target="_blank"><img src="img/tq-mark.png" alt="" class="btn-tq__icon btn-tq__icon--img" width="512" height="327"><span class="btn-tq__text">What is Techqueria?<span class="btn-tq__sub"><span class="d-md-none">Tap</span><span class="d-none d-md-inline">Click</span> here to visit our official website!</span></span></a>
+      <a href="https://techqueria.org/" class="btn-tq" target="_blank"><span class="btn-tq__icon"><img src="img/tq-mark.png" alt="" width="512" height="327"></span><span class="btn-tq__text">What is Techqueria?<span class="btn-tq__sub"><span class="d-md-none">Tap</span><span class="d-none d-md-inline">Click</span> here to visit our official website!</span></span></a>
     </div>
 
   </div>
 </main>
 
 <footer class="tq-footer text-center mb-3">
-  <p class="mb-1"><span id="currentYear"></span> <i class="fa-solid fa-microchip" style="opacity: 0.7;"></i> Hecho con ganas</p>
+  <p class="mb-1"><span id="currentYear"></span> <i class="fa-solid fa-microchip" aria-hidden="true"></i> Hecho con ganas</p>
 </footer>
 
 <script src="js/app.js"></script>
